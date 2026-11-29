@@ -46,8 +46,11 @@ if (isset($_SESSION['vehiculos'])) {
     <title>Document</title>
 </head>
 <body>
+<a href="formUpdateClient.php?user=<?=$_SESSION['usuarioLogeado']->getUser()?>">Cambiar credenciales</a>
 <?php
 $user = $_SESSION['usuarioLogeado'];
+
+
 
 $user->listaAlquileres();
 

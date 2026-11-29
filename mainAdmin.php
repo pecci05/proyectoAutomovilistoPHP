@@ -10,7 +10,6 @@ require "./Dwes/AlquilerMovilidad/BicicletaElectrica.php";
 require "./Dwes/AlquilerMovilidad/CocheElectrico.php";
 require "./Dwes/AlquilerMovilidad/Cliente.php";
 
-
 session_start();
 
 $vehiculos = [];
@@ -30,10 +29,7 @@ if (isset($_SESSION['vehiculos'])){
         new Patinete("Ninebot Max", 4, 3, 65)
     );
 
-
-
     $_SESSION['vehiculos'] = $vehiculos;
-
 }
 ?>
 
@@ -47,7 +43,35 @@ if (isset($_SESSION['vehiculos'])){
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
 </head>
+
 <body>
     <h1>BIENVENIDO ADMIN</h1>
+    <a href="formCreateClient.php">Agregar usuario</a> <br>
+<?php
+foreach ($usuarios as $usuario){
+    echo "<a href='formUpdateClient.php?user={$usuario->getUser()}'> " . $usuario->getUser() . "</a> <a title='" . $usuario->getUser() . "'  id='borrar'> Eliminar </a> <br> " ;
+}
+
+?>
+
+
+
+    <script>
+        const usuarios = document.querySelectorAll("#borrar");
+
+        for (const usuario of usuarios){
+            usuario.addEventListener('click',() => {
+                aceptarBorrado(usuario.title);
+            })
+        }
+
+
+        function aceptarBorrado(name){
+            if (confirm("Seguro que quieres borrar al usuario " + name)){
+                location.href = "removeCliente.php?user=" + name;
+            }
+        }
+
+    </script>
 </body>
 </html>
