@@ -14,22 +14,54 @@ class Cliente
     private array $vehiculosAlquilados = [];
 
     public function __construct(
-        private string $nombre,
-        private string $numero,
+        private string $user,
+        private string $password,
         private int    $maxAlquilerConcurrente = 3
     )
     {
     }
 
-    function getNumero()
+    public function getVehiculosAlquilados(): array
     {
-        return $this->numero;
+        return $this->vehiculosAlquilados;
     }
 
-    function setNumero($numero)
+    public function setVehiculosAlquilados(array $vehiculosAlquilados): void
     {
-        $this->numero = $numero;
+        $this->vehiculosAlquilados = $vehiculosAlquilados;
     }
+
+    public function getUser(): string
+    {
+        return $this->user;
+    }
+
+    public function setUser(string $user): void
+    {
+        $this->user = $user;
+    }
+
+    public function getPassword(): string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(string $password): void
+    {
+        $this->password = $password;
+    }
+
+    public function getMaxAlquilerConcurrente(): int
+    {
+        return $this->maxAlquilerConcurrente;
+    }
+
+    public function setMaxAlquilerConcurrente(int $maxAlquilerConcurrente): void
+    {
+        $this->maxAlquilerConcurrente = $maxAlquilerConcurrente;
+    }
+
+
 
     function getNumVehiculosAlquilados()
     {
@@ -38,7 +70,7 @@ class Cliente
 
     function muestraResumen()
     {
-        echo $this->nombre . "<br>";
+        echo $this->user . "<br>";
         foreach ($this->vehiculosAlquilados as $vehiculo){
             echo $vehiculo->muestraResumen(). "<br>";
         }
