@@ -1,6 +1,6 @@
 <?php
 
-use Dwes\AlquilerMovilidad\Cliente;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Cliente;
 
 require "../vendor/autoload.php";
 

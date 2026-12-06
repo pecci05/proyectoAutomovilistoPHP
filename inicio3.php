@@ -1,7 +1,7 @@
 <?php
 require "../vendor/autoload.php";
 
-use Dwes\AlquilerMovilidad\AlquilerMovilidad;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\AlquilerMovilidad;
 
 
 $am = new AlquilerMovilidad("Martos Sur");

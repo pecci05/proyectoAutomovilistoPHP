@@ -1,7 +1,8 @@
 <?php
 require "../vendor/autoload.php";
 
-use Dwes\AlquilerMovilidad\Vehiculo as Vehiculo;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Vehiculo;
+
 
 //$vehiculo1 = new Vehiculo("Patinete Xiaomi Pro 2", 22, 3);
 //echo "<strong>" . $vehiculo1->titulo . "</strong>";
@@ -12,7 +13,7 @@ use Dwes\AlquilerMovilidad\Vehiculo as Vehiculo;
 
 
 include "Dwes/AlquilerMovilidad/Patinete.php";
-use Dwes\AlquilerMovilidad\Patinete as Patinete;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Patinete;
 
 $miPatinete = new Patinete("Patinete Xiaomi Mi Electric Pro 2", 23, 3.5, 45);
 echo "<strong>" . $miPatinete->titulo . "</strong>";
@@ -24,7 +25,7 @@ echo "<br>";
 
 include "Dwes/AlquilerMovilidad/BicicletaElectrica.php";
 
-use Dwes\AlquilerMovilidad\BicicletaElectrica as BicicletaElectrica;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\BicicletaElectrica;
 
 $miBici = new BicicletaElectrica("Bici Eléctrica Orbea Vibe", 24, 15, 3, "Urbana");
 echo "<strong>" . $miBici->titulo . "</strong>";
@@ -36,7 +37,7 @@ echo "<br>";
 
 include "Dwes/AlquilerMovilidad/CocheElectrico.php";
 
-use Dwes\AlquilerMovilidad\CocheElectrico as CocheElectrico;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\CocheElectrico;
 
 $miCoche = new CocheElectrico("Tesla Model 3", 26, 49.99, "Tesla Model 3 Standard Range", 5, 5);
 echo "<strong>" . $miCoche->titulo . "</strong>";

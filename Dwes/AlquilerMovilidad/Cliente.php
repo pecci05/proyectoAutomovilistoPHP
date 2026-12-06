@@ -1,17 +1,21 @@
 <?php
-namespace Dwes\AlquilerMovilidad;
+namespace Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad;
 
-require_once "Util/CupoSuperadoException.php";
-require_once "Util/VehiculoYaAlquiladoException.php";
 
-use Dwes\AlquilerMovilidad\Util\CupoSuperadoException;
-use Dwes\AlquilerMovilidad\Util\VehiculoYaAlquiladoException;
+
+use  Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util\CupoSuperadoException;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util\VehiculoYaAlquiladoException;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util\LogFactory;
+use Monolog\Handler\StreamHandler;
+use Monolog\Level;
+use Monolog\Logger;
 
 
 class Cliente
 {
     private int $numVehiculosAlquilados = 0;
     private array $vehiculosAlquilados = [];
+    private Logger $logger;
 
     public function __construct(
         private string $user,
@@ -19,6 +23,9 @@ class Cliente
         private int    $maxAlquilerConcurrente = 3
     )
     {
+        $this->logger = LogFactory::crearLogFactory();
+
+
     }
 
     public function getVehiculosAlquilados(): array
@@ -85,19 +92,21 @@ class Cliente
     public function alquilar(Vehiculo $v): bool
     {
         if (count($this->vehiculosAlquilados) == $this->maxAlquilerConcurrente){
+            $this->logger->warning("El cupo del cliente " . $this->user . " se ha superado, no se ha podido añadir el vehiculo " . $v->getNumero());
             throw new CupoSuperadoException();
             return false;
         }
 
         if (in_array($v, $this->vehiculosAlquilados,true)){
+            $this->logger->warning("El cliente " . $this->user . " ha intentado alquilar de nuevo el vehiculo " . $v->getNUmero());
             throw new VehiculoYaAlquiladoException();
             return false;
         }
 
             $this->numVehiculosAlquilados++;
-            echo "<p> Se ha sumado 1 a vehiculos alquilados</p>";
+            $this->logger->info("Se ha sumado 1 a vehiculos alquilados");
             $this->vehiculosAlquilados[] = $v;
-            echo "<p> Se ha añadido el vehiculo al array</p>";
+            $this->logger->info("Se ha añadido el vehiculo al array");
             $v->alquilado = true;
             return true;
 

@@ -1,8 +1,8 @@
 <?php
-namespace Dwes\AlquilerMovilidad;
-require_once "Dwes/AlquilerMovilidad/Resumible.php";
+namespace Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad;
 
-use Dwes\AlquilerMovilidad\Resumible as Resumible;
+
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Resumible as Resumible;
 
 abstract class Vehiculo implements Resumible
 

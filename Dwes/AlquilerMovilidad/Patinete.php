@@ -1,6 +1,6 @@
 <?php
-namespace Dwes\AlquilerMovilidad;
-require_once "Dwes/AlquilerMovilidad/Vehiculo.php";
+namespace Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad;
+
 
 class Patinete extends Vehiculo{
     public function __construct(string $titulo

@@ -1,9 +1,9 @@
 <?php
 
 
-use Dwes\AlquilerMovilidad\BicicletaElectrica;
-use Dwes\AlquilerMovilidad\CocheElectrico;
-use Dwes\AlquilerMovilidad\Patinete;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\BicicletaElectrica;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\CocheElectrico;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Patinete;
 
 require "../vendor/autoload.php";
 

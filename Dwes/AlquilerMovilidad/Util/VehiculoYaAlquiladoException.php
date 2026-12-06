@@ -1,5 +1,5 @@
 <?php
-namespace Dwes\AlquilerMovilidad\Util;
+namespace Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util;
 require_once "AlquilerMovilidadException.php";
 
 class VehiculoYaAlquiladoException extends AlquilerMovilidadException

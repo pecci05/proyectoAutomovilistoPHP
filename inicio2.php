@@ -2,10 +2,10 @@
 require "../vendor/autoload.php";
 
 
-use Dwes\AlquilerMovilidad\Patinete as Patinete;
-use Dwes\AlquilerMovilidad\BicicletaElectrica as BicicletaElectrica;
-use Dwes\AlquilerMovilidad\CocheElectrico as CocheElectrico;
-use Dwes\AlquilerMovilidad\Cliente as Cliente;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Patinete as Patinete;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\BicicletaElectrica as BicicletaElectrica;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\CocheElectrico as CocheElectrico;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Cliente as Cliente;
 
 
 //instanciamos un par de objetos cliente
@@ -13,8 +13,8 @@ $cliente1 = new Cliente("Bruce Wayne", 23);
 $cliente2 = new Cliente("Clark Kent", 33);
 
 //mostramos el número de cada cliente creado
-echo "<br>El identificador del cliente 1 es: " . $cliente1->getNumero();
-echo "<br>El identificador del cliente 2 es: " . $cliente2->getNumero();
+//echo "<br>El identificador del cliente 1 es: " . $cliente1->getNumero();
+//echo "<br>El identificador del cliente 2 es: " . $cliente2->getNumero();
 
 //instancio algunos vehículos
 $v1 = new Patinete("Patinete Xiaomi Pro 2", 23, 3.5, 45);

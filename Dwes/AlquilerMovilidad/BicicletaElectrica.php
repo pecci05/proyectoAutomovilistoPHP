@@ -1,7 +1,7 @@
 <?php
-namespace Dwes\AlquilerMovilidad;
+namespace Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad;
 
-require_once "Dwes/AlquilerMovilidad/Vehiculo.php";
+
 
 class BicicletaElectrica extends Vehiculo
 

@@ -1,21 +1,16 @@
 <?php
 
-namespace Dwes\AlquilerMovilidad;
+namespace Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad;
 
-use Dwes\AlquilerMovilidad\Util\ClienteNoEncontradoException;
-use Dwes\AlquilerMovilidad\Util\VehiculoNoEncontradoException;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util\LogFactory;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util\ClienteNoEncontradoException;
+use Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util\VehiculoNoEncontradoException;
 
-require_once "Dwes/AlquilerMovilidad/Vehiculo.php";
-require_once "Dwes/AlquilerMovilidad/Util/VehiculoNoEncontradoException.php";
-require_once "Dwes/AlquilerMovilidad/Util/ClienteNoEncontradoException.php";
-require_once "Cliente.php";
-require_once "Vehiculo.php";
-require_once "CocheElectrico.php";
-require_once "BicicletaElectrica.php";
-require_once "Patinete.php";
 
 class AlquilerMovilidad
 {
+    private Logger $logger;
+
 
     public function __construct(
         private string $direccion,
@@ -25,6 +20,7 @@ class AlquilerMovilidad
         private int    $numTotalAlquileres = 0
     )
     {
+        $this->logger = LogFactory::crearLogFactory();
     }
 
     private function incluirVehiculo(Vehiculo $vehiculo)
@@ -64,13 +60,14 @@ class AlquilerMovilidad
         $vehiculo = array_values(array_filter($this->vehiculos, fn(Vehiculo $v) => $v->getNumero() == $numVehiculo));
         $cliente = array_values(array_filter($this->socios, fn(Cliente $c) => $c->getNumero() == $numCliente));
 
-//            echo "HOLA <p>" . count($cliente) . "</p>";
 
         if (count($vehiculo) == 0) {
+            $this->logger->warning("No se ha encontrado el vehículo");
             throw new VehiculoNoEncontradoException();
         }
 
         if (count($cliente) == 0) {
+            $this->logger->warning("No se ha encontrado el cliente");
             throw new ClienteNoEncontradoException();
         }
 
@@ -98,6 +95,7 @@ class AlquilerMovilidad
     function alquilarClienteVehiculos(int $numCliente, array $numerosVehiculos){
         $cliente = array_values(array_filter($this->socios, fn(Cliente $c) => $c->getNumero() == $numCliente));
         if (count($cliente) == 0){
+            $this->logger->warning("No se ha encontrado el cliente", $numCliente);
             throw new ClienteNoEncontradoException();
         }
 
@@ -105,6 +103,7 @@ class AlquilerMovilidad
             $vehiculo = array_values(array_filter($this->vehiculos, fn(Vehiculo $v) => $v->getNumero() == $num && !$v->alquilado));
 
             if (count($vehiculo) == 0){
+                $this->logger->warning("No se ha encontrado el vehículo", $numerosVehiculos);
                 throw new VehiculoNoEncontradoException();
             }
         }
@@ -116,6 +115,7 @@ class AlquilerMovilidad
 
 
         if (count($cliente) == 0){
+            $this->logger->warning("No se ha encontrado el cliente", $numCliente);
             throw new ClienteNoEncontradoException();
         }
 
@@ -129,6 +129,7 @@ class AlquilerMovilidad
 
 
         if (count($cliente) == 0){
+            $this->logger->warning("No se ha encontrado el cliente", $numCliente);
             throw new ClienteNoEncontradoException();
         }
 

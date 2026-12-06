@@ -1,6 +1,6 @@
 <?php
 
-namespace Dwes\AlquilerMovilidad\Util;
+namespace Alejandro\ProyectoMovilidadUrbana5\Dwes\AlquilerMovilidad\Util;
 require_once "AlquilerMovilidadException.php";
 
 class CupoSuperadoException extends AlquilerMovilidadException
